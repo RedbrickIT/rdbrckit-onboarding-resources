@@ -1,0 +1,93 @@
+/*
+ * Measurements are from the Figma frame "Group 56" (node 431:208): wordmark,
+ * 32px, a 160px two-line title indented 32px past a 134px rule centred on it,
+ * 16px, then the caption.
+ *
+ * Payload switches themes by setting data-theme on <html>. The design is the
+ * dark variant; the light overrides at the bottom keep it legible when the
+ * admin follows a light OS theme.
+ */
+.brand {
+  --brand-text: #ffffff; /* Neutral/0 */
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  color: var(--brand-text);
+}
+
+.wordmark {
+  display: block;
+  width: 149px;
+  height: 16px;
+}
+
+.wordmarkOnLight {
+  display: none;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Vertical rule left of the title — "Line 4" in the Figma file. */
+.rule {
+  width: 1px;
+  height: 134px;
+  background: #737373;
+  flex-shrink: 0;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 80px;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+/* The gap above the caption is 16px, not the column's 32px. */
+.caption {
+  margin: -16px 0 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+/* At 64px the title is ~445px wide with its rule, wider than a phone's form
+   column. Scale it down, keeping the design's 1.25 line height and a rule
+   that spans 134/160 of the title's height. */
+@media (max-width: 540px) {
+  .title {
+    font-size: 44px;
+    line-height: 55px;
+  }
+
+  .rule {
+    height: 92px;
+  }
+}
+
+:global(html[data-theme="light"]) .brand {
+  --brand-text: #21242e; /* Neutral/900 */
+}
+
+:global(html[data-theme="light"]) .wordmarkOnDark {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .wordmarkOnLight {
+  display: block;
+}

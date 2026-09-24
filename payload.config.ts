@@ -47,6 +47,12 @@ export default buildConfig({
     meta: {
       titleSuffix: "— Redbrick IT Onboarding",
     },
+    components: {
+      graphics: {
+        // Redbrick header above the sign-in fields, in place of Payload's logo.
+        Logo: "/components/admin/LoginBrand#LoginBrand",
+      },
+    },
   },
 
   collections: [ResourceSections, Users],

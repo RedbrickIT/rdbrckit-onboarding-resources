@@ -4,6 +4,14 @@
   --theme-elevation-1000: 33, 36, 46; /* Neutral/900 */
 }
 
+/* Payload centres the logo slot; the Redbrick header above the sign-in
+   fields is left-aligned with them, and sits a little further off the form
+   than Payload's default 40px. */
+.login__brand {
+  justify-content: flex-start;
+  margin-bottom: 48px;
+}
+
 .template-default {
   --theme-success-500: 174, 198, 175; /* Green/200 */
 }
