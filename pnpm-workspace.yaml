@@ -1,0 +1,16 @@
+# pnpm settings for this single-package repo (there are no workspace packages).
+
+# pnpm runs no dependency install scripts unless they're listed here, and fails
+# a frozen install on any it hasn't been told about.
+allowBuilds:
+  # esbuild's postinstall only re-checks the platform binary, which pnpm
+  # already installs from @esbuild/<platform>. tsx (behind `payload run`)
+  # works without it, and npm never ran it here either.
+  esbuild: false
+
+# pnpm rejects versions published less than a day ago, frozen installs included.
+# Prettier 3.10.2 (the version package.json asks for) shipped on 2026-12-03 at
+# 08:35 UTC. This exact-version exception is unneeded from 2026-12-04 08:36 UTC
+# and can be deleted any time after.
+minimumReleaseAgeExclude:
+  - prettier@3.10.2

@@ -70,7 +70,7 @@ export default buildConfig({
     },
     // Payload pushes schema changes straight to the database in development.
     // In production it refuses to, so a deploy can't silently alter the
-    // schema — run `npm run payload:migrate` as part of the release instead.
+    // schema — run `pnpm payload:migrate` as part of the release instead.
     push: process.env.NODE_ENV !== "production",
   }),
 
