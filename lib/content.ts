@@ -85,7 +85,7 @@ export async function getResourceSections(): Promise<ResourceSection[]> {
     if (sections.length === 0) {
       console.warn(
         "[cms] No resource sections found — rendering fallback content. " +
-          "Run `npm run seed` to populate them.",
+          "Run `pnpm seed` to populate them.",
       );
       return FALLBACK_SECTIONS;
     }

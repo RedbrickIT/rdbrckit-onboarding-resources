@@ -4,7 +4,7 @@ import config from "@payload-config";
 /**
  * Populate the CMS with the content of the Figma design.
  *
- * Run with `npm run seed`. Idempotent by refusing to run when the collection
+ * Run with `pnpm seed`. Idempotent by refusing to run when the collection
  * already holds anything, so it can never duplicate or clobber edited content.
  *
  * Link destinations are left blank on purpose — the labels and grouping come
