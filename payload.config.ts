@@ -46,6 +46,11 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: "— Redbrick IT Onboarding",
+      // The site's own favicon (app/icon.png, served at /icon.png) in place of
+      // Payload's.
+      icons: [
+        { rel: "icon", type: "image/png", sizes: "64x64", url: "/icon.png" },
+      ],
     },
     components: {
       graphics: {
