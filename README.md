@@ -192,22 +192,27 @@ behave identically across both properties.
 
 ## Known constraints
 
-**TypeScript 7 and ESLint.** TypeScript 7.0.2 is the native Go compiler, and
-`typescript-eslint` doesn't support it yet — it throws at import time on
-`major >= 7` ([typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940)).
-Microsoft's documented workaround is running TypeScript 6 side by side, but
-that isn't expressible here: `typescript` is a _peerOptional_ of
-`eslint-config-next`, so npm always resolves it to the root copy.
+**TypeScript 7 and linting: Oxlint, not ESLint.** TypeScript 7.0.2 is the
+native Go compiler, and `typescript-eslint` doesn't support it — it throws at
+import time on `major >= 7` ([typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940)).
+From 16.5.0, `eslint-config-next` also declares `typescript` as a peer
+`<6.1.0`, so npm refuses to install it next to TypeScript 7 at all.
 
-So [`eslint.config.mjs`](eslint.config.mjs) assembles the same plugin
-set `eslint-config-next` uses (Next.js, React, React Hooks, jsx-a11y) and parses
-with Next's own Babel-based parser, which reads TypeScript syntax without
-touching the TS compiler API. Everything except the type-aware lint rules still
-runs.
+Linting is therefore [Oxlint](https://oxc.rs/docs/guide/usage/linter), which
+parses TypeScript itself and doesn't depend on the TS compiler API.
+[`.oxlintrc.json`](.oxlintrc.json) carries the rule set `eslint-config-next`
+uses (Next.js, React, React Hooks including the React Compiler rules, jsx-a11y)
+on top of Oxlint's default correctness rules. Existing
+`eslint-disable-next-line` comments are honoured. Two exclusions:
+
+- `migrations/**` is ignored — Payload generates those files (Prettier skips
+  them for the same reason).
+- `jsx-a11y/prefer-tag-over-role` is off: links without a URL deliberately
+  render as an inert `<span role="link" aria-disabled="true">` so the button
+  grid keeps its shape.
 
 Type correctness is unaffected — `npm run typecheck` (tsc 7) and the type check
-`next build` runs both cover it. When typescript-eslint ships TS 7 support, that
-file can go back to a two-line `eslint-config-next` extend.
+`next build` runs both cover it.
 
 **No file uploads.** Links point at files hosted elsewhere rather than files
 stored here, and the `media` collection was removed in
@@ -248,7 +253,7 @@ Run from the repository root:
 | `npm run dev`                    | Dev server on :3000                       |
 | `npm run build`                  | Production build (includes typecheck)     |
 | `npm run typecheck`              | `tsc --noEmit` with TypeScript 7          |
-| `npm run lint`                   | ESLint                                    |
+| `npm run lint`                   | Oxlint                                    |
 | `npm run format`                 | Prettier                                  |
 | `npm run seed`                   | Populate an empty CMS from the design     |
 | `npm run payload:migrate:safe`   | Apply pending migrations, never prompting |
